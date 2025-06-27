@@ -102,11 +102,3 @@ Ce microkernel est conçu pour **apprendre** :
 Projet open-source éducatif sous licence **MIT**.
 
 ---
-
-Si tu souhaites, je peux également :
-
-✅ Te générer un **diagramme visuel de l'architecture du boot**  
-✅ Écrire `terminal_write` en VGA directement pour que tu aies un affichage réel  
-✅ Préparer un guide détaillé "Comment écrire ton OS étape par étape"
-
-Dis-moi si tu souhaites poursuivre immédiatement sur ces points pour continuer à avancer efficacement.
