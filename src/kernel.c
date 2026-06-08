@@ -1,6 +1,8 @@
 #include <stddef.h>
 #include <stdint.h>
 
+#include "idt.h"
+
 #define VGA_WIDTH 80
 #define VGA_HEIGHT 25
 #define VGA_MEMORY ((volatile uint16_t*)0xB8000)
@@ -83,7 +85,10 @@ void terminal_write(const char* str) {
 void kernel_main(void) {
     terminal_init();
     terminal_write("Welcome to the microkernel!\n");
-    terminal_write("VGA text output is ready.");
+    terminal_write("VGA text output is ready.\n");
+
+    idt_init();
+    terminal_write("IDT loaded with CPU exception handlers.");
 
     // Boucle infinie pour que le kernel reste actif
     while(1) {
