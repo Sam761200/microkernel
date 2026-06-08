@@ -1,1 +1,4 @@
 *.bin
+*.iso
+*.o
+disk.img

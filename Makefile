@@ -2,9 +2,15 @@ CC = gcc
 CFLAGS = -std=gnu99 -ffreestanding -O2 -Wall -Wextra -m32
 LDFLAGS = -ffreestanding -O2 -nostdlib -m32
 
+KERNEL_BIN = my_microkernel.bin
+ISO_NAME = my_microkernel.iso
+ISO_DIR = iso
+
 OBJS = src/boot.o src/kernel.o
 
-all: my_microkernel.bin
+.PHONY: all iso run clean
+
+all: $(KERNEL_BIN)
 
 src/boot.o: src/boot.asm
 	nasm -f elf32 src/boot.asm -o src/boot.o
@@ -12,8 +18,16 @@ src/boot.o: src/boot.asm
 src/kernel.o: src/kernel.c
 	$(CC) $(CFLAGS) -c src/kernel.c -o src/kernel.o
 
-my_microkernel.bin: $(OBJS)
-	$(CC) $(LDFLAGS) -T src/linker.ld -o my_microkernel.bin $(OBJS)
+$(KERNEL_BIN): $(OBJS)
+	$(CC) $(LDFLAGS) -T src/linker.ld -o $(KERNEL_BIN) $(OBJS)
+
+iso: $(KERNEL_BIN)
+	mkdir -p $(ISO_DIR)/boot/grub
+	cp $(KERNEL_BIN) $(ISO_DIR)/boot/$(KERNEL_BIN)
+	grub-mkrescue -o $(ISO_NAME) $(ISO_DIR)
+
+run: iso
+	qemu-system-i386 -cdrom $(ISO_NAME)
 
 clean:
-	rm -f src/*.o my_microkernel.bin
+	rm -f src/*.o $(KERNEL_BIN) $(ISO_NAME) $(ISO_DIR)/boot/$(KERNEL_BIN)
