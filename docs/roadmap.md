@@ -10,7 +10,8 @@
 ## Moyen terme
 
 - Mettre en place une GDT explicite si necessaire.
-- Ajouter une IDT et des handlers d'interruptions.
+- Fait : ajouter une IDT et des handlers d'exceptions CPU.
+- Preparer les interruptions materielles et le PIC.
 - Ajouter une premiere gestion memoire.
 - Introduire des tests de boot automatises avec QEMU.
 

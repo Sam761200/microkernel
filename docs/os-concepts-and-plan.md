@@ -83,10 +83,10 @@ Objectif : commencer a reagir aux événements processeur et materiels.
 
 Travail a faire :
 
-- definir une IDT ;
-- installer des handlers d'exceptions ;
+- fait : definir une IDT ;
+- fait : installer des handlers d'exceptions CPU ;
 - preparer les interruptions materielles ;
-- afficher une erreur lisible en cas de faute processeur.
+- fait : afficher une erreur lisible en cas de faute processeur.
 
 Critere de validation : une exception controlee affiche un diagnostic au lieu de planter silencieusement.
 
