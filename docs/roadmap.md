@@ -1,0 +1,21 @@
+# Roadmap
+
+## Court terme
+
+- Fait : aligner les noms entre le binaire, l'ISO, le README et `grub.cfg`.
+- Fait : ajouter des cibles `iso` et `run` au `Makefile`.
+- Fait : completer le nettoyage des artefacts de build.
+- Fait : implementer l'ecriture texte VGA dans `terminal_write`.
+
+## Moyen terme
+
+- Mettre en place une GDT explicite si necessaire.
+- Ajouter une IDT et des handlers d'interruptions.
+- Ajouter une premiere gestion memoire.
+- Introduire des tests de boot automatises avec QEMU.
+
+## Long terme
+
+- Ajouter un scheduler minimal.
+- Definir un mecanisme d'IPC.
+- Separer les services systeme du noyau si l'objectif reste un vrai microkernel.

@@ -17,9 +17,14 @@ microkernel/
 │       └── grub/
 │           └── grub.cfg  # Configuration GRUB pour charger le kernel
 │
+├── docs/              # Documentation détaillée du projet
 ├── Makefile          # Automatisation compilation et linkage
-└── my_kernel.iso     # ISO générée bootable via QEMU ou VirtualBox
+└── my_microkernel.iso # ISO générée bootable via QEMU ou VirtualBox
 ```
+
+## 📚 Documentation
+
+La documentation détaillée est disponible dans [`docs/`](docs/README.md).
 
 ## 🚀 Compilation et génération de l'ISO
 
@@ -42,16 +47,13 @@ Cela génère :
 ### 3️⃣ Créer l'ISO bootable
 
 ```bash
-mkdir -p iso/boot/grub
-cp my_microkernel.bin iso/boot/my_kernel.bin
-cp grub.cfg iso/boot/grub/grub.cfg
-grub-mkrescue -o my_kernel.iso iso
+make iso
 ```
 
 ### 4️⃣ Tester dans QEMU
 
 ```bash
-qemu-system-i386 -cdrom my_kernel.iso
+make run
 ```
 
 ### 5️⃣ Nettoyer
@@ -77,7 +79,7 @@ make clean
   - Place le header multiboot en premier, puis `.text`, `.data`, `.bss`.
 
 - **`grub.cfg`** :
-  - Configuration pour GRUB pour charger `/boot/my_kernel.bin`.
+  - Configuration pour GRUB pour charger `/boot/my_microkernel.bin`.
 
 ## 🛠️ Roadmap
 
