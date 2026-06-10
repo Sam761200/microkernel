@@ -85,7 +85,7 @@ Travail a faire :
 
 - fait : definir une IDT ;
 - fait : installer des handlers d'exceptions CPU ;
-- preparer les interruptions materielles ;
+- fait : preparer les interruptions materielles, le PIC et le timer PIT ;
 - fait : afficher une erreur lisible en cas de faute processeur.
 
 Critere de validation : une exception controlee affiche un diagnostic au lieu de planter silencieusement.

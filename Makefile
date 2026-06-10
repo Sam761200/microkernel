@@ -6,7 +6,7 @@ KERNEL_BIN = my_microkernel.bin
 ISO_NAME = my_microkernel.iso
 ISO_DIR = iso
 
-OBJS = src/boot.o src/isr.o src/idt.o src/kernel.o
+OBJS = src/boot.o src/isr.o src/irq.o src/idt.o src/pic.o src/pit.o src/kernel.o
 
 .PHONY: all iso run clean
 
@@ -18,10 +18,19 @@ src/boot.o: src/boot.asm
 src/isr.o: src/isr.asm
 	nasm -f elf32 src/isr.asm -o src/isr.o
 
+src/irq.o: src/irq.asm
+	nasm -f elf32 src/irq.asm -o src/irq.o
+
 src/idt.o: src/idt.c src/idt.h
 	$(CC) $(CFLAGS) -c src/idt.c -o src/idt.o
 
-src/kernel.o: src/kernel.c src/idt.h
+src/pic.o: src/pic.c src/pic.h src/port.h
+	$(CC) $(CFLAGS) -c src/pic.c -o src/pic.o
+
+src/pit.o: src/pit.c src/pit.h src/port.h
+	$(CC) $(CFLAGS) -c src/pit.c -o src/pit.o
+
+src/kernel.o: src/kernel.c src/idt.h src/irq.h src/pic.h src/pit.h
 	$(CC) $(CFLAGS) -c src/kernel.c -o src/kernel.o
 
 $(KERNEL_BIN): $(OBJS)
