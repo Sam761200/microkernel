@@ -56,6 +56,23 @@ extern void isr29(void);
 extern void isr30(void);
 extern void isr31(void);
 
+extern void irq32(void);
+extern void irq33(void);
+extern void irq34(void);
+extern void irq35(void);
+extern void irq36(void);
+extern void irq37(void);
+extern void irq38(void);
+extern void irq39(void);
+extern void irq40(void);
+extern void irq41(void);
+extern void irq42(void);
+extern void irq43(void);
+extern void irq44(void);
+extern void irq45(void);
+extern void irq46(void);
+extern void irq47(void);
+
 static struct idt_entry idt[IDT_ENTRIES];
 static struct idt_pointer idt_descriptor;
 
@@ -64,6 +81,11 @@ static void (*const exception_stubs[32])(void) = {
     isr8, isr9, isr10, isr11, isr12, isr13, isr14, isr15,
     isr16, isr17, isr18, isr19, isr20, isr21, isr22, isr23,
     isr24, isr25, isr26, isr27, isr28, isr29, isr30, isr31,
+};
+
+static void (*const irq_stubs[16])(void) = {
+    irq32, irq33, irq34, irq35, irq36, irq37, irq38, irq39,
+    irq40, irq41, irq42, irq43, irq44, irq45, irq46, irq47,
 };
 
 static const char* const exception_names[32] = {
@@ -136,6 +158,10 @@ void idt_init(void) {
 
     for (uint8_t vector = 0; vector < 32; vector++) {
         idt_set_gate(vector, exception_stubs[vector], KERNEL_CODE_SEGMENT, IDT_INTERRUPT_GATE);
+    }
+
+    for (uint8_t irq = 0; irq < 16; irq++) {
+        idt_set_gate((uint8_t)(32 + irq), irq_stubs[irq], KERNEL_CODE_SEGMENT, IDT_INTERRUPT_GATE);
     }
 
     __asm__ volatile ("lidt %0" : : "m"(idt_descriptor));

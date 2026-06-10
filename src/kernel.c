@@ -2,6 +2,9 @@
 #include <stdint.h>
 
 #include "idt.h"
+#include "irq.h"
+#include "pic.h"
+#include "pit.h"
 
 #define VGA_WIDTH 80
 #define VGA_HEIGHT 25
@@ -82,16 +85,47 @@ void terminal_write(const char* str) {
     }
 }
 
+static void terminal_write_uint(uint32_t value) {
+    char buffer[10];
+    size_t length = 0;
+
+    if (value == 0) {
+        terminal_putchar('0');
+        return;
+    }
+
+    while (value > 0) {
+        buffer[length++] = (char)('0' + value % 10);
+        value /= 10;
+    }
+
+    while (length > 0) {
+        terminal_putchar(buffer[--length]);
+    }
+}
+
 void kernel_main(void) {
+    uint32_t last_displayed = 0;
+
     terminal_init();
     terminal_write("Welcome to the microkernel!\n");
     terminal_write("VGA text output is ready.\n");
 
     idt_init();
-    terminal_write("IDT loaded with CPU exception handlers.");
+    pic_init();
+    pit_init();
+    terminal_write("Hardware IRQ handlers ready.\n");
+    terminal_write("Timer ticks: ");
 
-    // Boucle infinie pour que le kernel reste actif
-    while(1) {
-        // Le kernel tourne indéfiniment ici
+    __asm__ volatile ("sti");
+
+    while (1) {
+        if (timer_ticks >= last_displayed + 100) {
+            last_displayed = timer_ticks;
+            terminal_write_uint(timer_ticks);
+            terminal_write("\n");
+        }
+
+        __asm__ volatile ("hlt");
     }
 }
