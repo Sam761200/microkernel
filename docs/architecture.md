@@ -7,12 +7,14 @@ Le projet demarre comme un noyau x86 32 bits freestanding charge par GRUB. Le fl
 1. GRUB detecte le header Multiboot dans le binaire.
 2. Le point d'entree assembleur `start` est execute.
 3. La pile est initialisee a l'adresse `0x90000`.
-4. Le code assembleur appelle `kernel_main`.
+4. Le code assembleur transmet le magic et le pointeur Multiboot a `kernel_main`.
 5. Le noyau C initialise le terminal VGA.
-6. Le noyau charge une IDT avec les handlers d'exceptions CPU et les IRQ materielles.
-7. Le PIC est remappe et le timer PIT est configure.
-8. Les interruptions sont activees avec `sti`.
-9. Le noyau attend les ticks timer et les affiche periodiquement.
+6. Le noyau lit les informations memoire fournies par Multiboot.
+7. Le noyau initialise un allocateur physique simple par pages de 4 KiB.
+8. Le noyau charge une IDT avec les handlers d'exceptions CPU et les IRQ materielles.
+9. Le PIC est remappe et le timer PIT est configure.
+10. Les interruptions sont activees avec `sti`.
+11. Le noyau attend les ticks timer et les affiche periodiquement.
 
 ## Fichiers principaux
 
@@ -22,6 +24,8 @@ Le projet demarre comme un noyau x86 32 bits freestanding charge par GRUB. Le fl
 - `src/idt.h` : interface d'initialisation de l'IDT.
 - `src/isr.asm` : stubs assembleur des exceptions CPU.
 - `src/irq.asm` : stubs assembleur des IRQ materielles.
+- `src/memory.c` : lecture des informations memoire Multiboot et allocateur physique simple.
+- `src/memory.h` : interface d'initialisation memoire.
 - `src/pic.c` : remappage du PIC et envoi d'EOI.
 - `src/pit.c` : configuration du timer systeme.
 - `src/irq.c` : handler C des interruptions materielles.
@@ -30,4 +34,4 @@ Le projet demarre comme un noyau x86 32 bits freestanding charge par GRUB. Le fl
 
 ## Limites actuelles
 
-Le code ne fournit pas encore les composants attendus d'un microkernel complet : pas d'IPC, pas de scheduler, pas de gestion memoire avancee et pas d'espace utilisateur.
+Le code ne fournit pas encore les composants attendus d'un microkernel complet : pas d'IPC, pas de scheduler, pas de paging et pas d'espace utilisateur.

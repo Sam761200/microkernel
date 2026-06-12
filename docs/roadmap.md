@@ -12,7 +12,9 @@
 - Mettre en place une GDT explicite si necessaire.
 - Fait : ajouter une IDT et des handlers d'exceptions CPU.
 - Fait : preparer les interruptions materielles, le PIC et le timer PIT.
-- Ajouter une premiere gestion memoire.
+- Fait : lire les informations memoire fournies par Multiboot.
+- Fait : ajouter un allocateur physique simple.
+- Preparer le paging.
 - Introduire des tests de boot automatises avec QEMU.
 
 ## Long terme
