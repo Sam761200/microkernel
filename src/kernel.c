@@ -3,6 +3,7 @@
 
 #include "idt.h"
 #include "irq.h"
+#include "memory.h"
 #include "pic.h"
 #include "pit.h"
 
@@ -104,12 +105,13 @@ static void terminal_write_uint(uint32_t value) {
     }
 }
 
-void kernel_main(void) {
+void kernel_main(uint32_t multiboot_magic, uint32_t multiboot_info_addr) {
     uint32_t last_displayed = 0;
 
     terminal_init();
     terminal_write("Welcome to the microkernel!\n");
     terminal_write("VGA text output is ready.\n");
+    memory_init(multiboot_magic, multiboot_info_addr);
 
     idt_init();
     pic_init();

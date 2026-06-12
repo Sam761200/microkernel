@@ -4,6 +4,7 @@ ENTRY(start)
 SECTIONS
 {
     . = 0x100000;
+    __kernel_start = .;
 
     .text : {
         *(.multiboot)    /* Assurez-vous que le header multiboot soit au début */
@@ -17,4 +18,6 @@ SECTIONS
     .bss : {
         *(.bss)          /* Données non initialisées */
     }
+
+    __kernel_end = .;
 }
