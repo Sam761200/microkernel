@@ -14,7 +14,8 @@
 - Fait : preparer les interruptions materielles, le PIC et le timer PIT.
 - Fait : lire les informations memoire fournies par Multiboot.
 - Fait : ajouter un allocateur physique simple.
-- Preparer le paging.
+- Fait : preparer un paging initial avec identity map.
+- Etendre la memoire virtuelle au-dela du premier identity map.
 - Introduire des tests de boot automatises avec QEMU.
 
 ## Long terme

@@ -12,9 +12,10 @@ Le projet demarre comme un noyau x86 32 bits freestanding charge par GRUB. Le fl
 6. Le noyau lit les informations memoire fournies par Multiboot.
 7. Le noyau initialise un allocateur physique simple par pages de 4 KiB.
 8. Le noyau charge une IDT avec les handlers d'exceptions CPU et les IRQ materielles.
-9. Le PIC est remappe et le timer PIT est configure.
-10. Les interruptions sont activees avec `sti`.
-11. Le noyau attend les ticks timer et les affiche periodiquement.
+9. Le noyau active un paging initial avec identity map des premiers 4 MiB.
+10. Le PIC est remappe et le timer PIT est configure.
+11. Les interruptions sont activees avec `sti`.
+12. Le noyau attend les ticks timer et les affiche periodiquement.
 
 ## Fichiers principaux
 
@@ -26,6 +27,8 @@ Le projet demarre comme un noyau x86 32 bits freestanding charge par GRUB. Le fl
 - `src/irq.asm` : stubs assembleur des IRQ materielles.
 - `src/memory.c` : lecture des informations memoire Multiboot et allocateur physique simple.
 - `src/memory.h` : interface d'initialisation memoire.
+- `src/paging.c` : paging initial avec identity map.
+- `src/paging.h` : interface d'initialisation du paging.
 - `src/pic.c` : remappage du PIC et envoi d'EOI.
 - `src/pit.c` : configuration du timer systeme.
 - `src/irq.c` : handler C des interruptions materielles.
@@ -34,4 +37,4 @@ Le projet demarre comme un noyau x86 32 bits freestanding charge par GRUB. Le fl
 
 ## Limites actuelles
 
-Le code ne fournit pas encore les composants attendus d'un microkernel complet : pas d'IPC, pas de scheduler, pas de paging et pas d'espace utilisateur.
+Le code ne fournit pas encore les composants attendus d'un microkernel complet : pas d'IPC, pas de scheduler, pas de memoire virtuelle avancee et pas d'espace utilisateur.

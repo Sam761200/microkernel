@@ -6,7 +6,7 @@ KERNEL_BIN = my_microkernel.bin
 ISO_NAME = my_microkernel.iso
 ISO_DIR = iso
 
-OBJS = src/boot.o src/isr.o src/irq.o src/idt.o src/memory.o src/pic.o src/pit.o src/kernel.o
+OBJS = src/boot.o src/isr.o src/irq.o src/idt.o src/memory.o src/paging.o src/pic.o src/pit.o src/kernel.o
 
 .PHONY: all iso run clean
 
@@ -27,13 +27,16 @@ src/idt.o: src/idt.c src/idt.h
 src/memory.o: src/memory.c src/memory.h
 	$(CC) $(CFLAGS) -c src/memory.c -o src/memory.o
 
+src/paging.o: src/paging.c src/paging.h
+	$(CC) $(CFLAGS) -c src/paging.c -o src/paging.o
+
 src/pic.o: src/pic.c src/pic.h src/port.h
 	$(CC) $(CFLAGS) -c src/pic.c -o src/pic.o
 
 src/pit.o: src/pit.c src/pit.h src/port.h
 	$(CC) $(CFLAGS) -c src/pit.c -o src/pit.o
 
-src/kernel.o: src/kernel.c src/idt.h src/irq.h src/memory.h src/pic.h src/pit.h
+src/kernel.o: src/kernel.c src/idt.h src/irq.h src/memory.h src/paging.h src/pic.h src/pit.h
 	$(CC) $(CFLAGS) -c src/kernel.c -o src/kernel.o
 
 $(KERNEL_BIN): $(OBJS)
