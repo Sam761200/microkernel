@@ -4,6 +4,7 @@
 #include "idt.h"
 #include "irq.h"
 #include "memory.h"
+#include "paging.h"
 #include "pic.h"
 #include "pit.h"
 
@@ -114,6 +115,7 @@ void kernel_main(uint32_t multiboot_magic, uint32_t multiboot_info_addr) {
     memory_init(multiboot_magic, multiboot_info_addr);
 
     idt_init();
+    paging_init();
     pic_init();
     pit_init();
     terminal_write("Hardware IRQ handlers ready.\n");
