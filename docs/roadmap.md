@@ -15,6 +15,7 @@
 - Fait : lire les informations memoire fournies par Multiboot.
 - Fait : ajouter un allocateur physique simple.
 - Fait : preparer un paging initial avec identity map.
+- Fait : ajouter une heap noyau simple.
 - Etendre la memoire virtuelle au-dela du premier identity map.
 - Introduire des tests de boot automatises avec QEMU.
 

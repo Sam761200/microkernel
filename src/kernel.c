@@ -1,6 +1,7 @@
 #include <stddef.h>
 #include <stdint.h>
 
+#include "heap.h"
 #include "idt.h"
 #include "irq.h"
 #include "memory.h"
@@ -116,6 +117,11 @@ void kernel_main(uint32_t multiboot_magic, uint32_t multiboot_info_addr) {
 
     idt_init();
     paging_init();
+    heap_init();
+    if (heap_alloc(64) != 0) {
+        terminal_write("Kernel heap test allocation ready.\n");
+    }
+
     pic_init();
     pit_init();
     terminal_write("Hardware IRQ handlers ready.\n");

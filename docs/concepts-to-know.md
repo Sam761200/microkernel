@@ -414,20 +414,46 @@ page courante -> page suivante -> page suivante
 
 Il ne sait pas encore liberer une page.
 
-## Paging
+## Heap noyau
 
-Le paging n'est pas encore implemente, mais c'est la prochaine grande etape.
+La heap noyau permet d'allouer des blocs de taille variable, par exemple 32, 64 ou 200 octets, au lieu de reserver directement des pages entieres de 4 KiB.
+
+Dans ce projet, la heap est encore simple :
+
+- elle demande des pages physiques avec `memory_alloc_page` ;
+- elle demande au paging de mapper ces pages en identity map ;
+- elle alloue ensuite lineairement dans ces pages ;
+- elle ne sait pas encore liberer un bloc.
+
+C'est un deuxieme bump allocator, mais au niveau des blocs memoire du noyau.
+
+La difference importante est :
+
+- allocateur physique : donne des pages de 4 KiB ;
+- heap noyau : donne des blocs de taille variable au code C du noyau.
+
+## Paging
 
 Le paging permet de traduire des adresses virtuelles vers des adresses physiques.
 
-Il servira plus tard a :
+Le projet contient maintenant un paging initial avec identity map. Cela signifie que, pour les zones mappees :
+
+```text
+adresse virtuelle == adresse physique
+```
+
+Ce paging sert deja a :
+
+- activer le mecanisme de pagination x86 ;
+- garder le noyau executable avec une correspondance simple ;
+- mapper les pages ajoutees a la heap noyau.
+
+Plus tard, il servira aussi a :
 
 - isoler le noyau et les programmes ;
 - proteger certaines pages ;
 - preparer l'espace utilisateur ;
 - construire une vraie gestion memoire.
-
-La premiere implementation probable sera un identity mapping, ou l'adresse virtuelle est egale a l'adresse physique.
 
 ## Scheduler
 
