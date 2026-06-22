@@ -100,6 +100,7 @@ Travail a faire :
 - fait : organiser les zones utilisees par le noyau ;
 - fait : ajouter un allocateur simple ;
 - fait : preparer le paging initial avec identity map.
+- fait : ajouter une heap noyau simple pour les allocations de taille variable.
 
 Critere de validation : le noyau peut reserver de petites zones memoire sans ecraser son propre code ou sa pile.
 

@@ -12,10 +12,11 @@ Le projet demarre comme un noyau x86 32 bits freestanding charge par GRUB. Le fl
 6. Le noyau lit les informations memoire fournies par Multiboot.
 7. Le noyau initialise un allocateur physique simple par pages de 4 KiB.
 8. Le noyau charge une IDT avec les handlers d'exceptions CPU et les IRQ materielles.
-9. Le noyau active un paging initial avec identity map des premiers 4 MiB.
-10. Le PIC est remappe et le timer PIT est configure.
-11. Les interruptions sont activees avec `sti`.
-12. Le noyau attend les ticks timer et les affiche periodiquement.
+9. Le noyau active un paging initial avec identity map.
+10. Le noyau initialise une heap simple pour les allocations de taille variable.
+11. Le PIC est remappe et le timer PIT est configure.
+12. Les interruptions sont activees avec `sti`.
+13. Le noyau attend les ticks timer et les affiche periodiquement.
 
 ## Fichiers principaux
 
@@ -29,6 +30,8 @@ Le projet demarre comme un noyau x86 32 bits freestanding charge par GRUB. Le fl
 - `src/memory.h` : interface d'initialisation memoire.
 - `src/paging.c` : paging initial avec identity map.
 - `src/paging.h` : interface d'initialisation du paging.
+- `src/heap.c` : heap noyau simple basee sur l'allocateur physique.
+- `src/heap.h` : interface d'allocation dynamique du noyau.
 - `src/pic.c` : remappage du PIC et envoi d'EOI.
 - `src/pit.c` : configuration du timer systeme.
 - `src/irq.c` : handler C des interruptions materielles.
