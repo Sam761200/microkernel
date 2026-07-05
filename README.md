@@ -1,6 +1,6 @@
 # 🪐 Microkernel Multiboot
 
-Ce projet est un **microkernel minimal multiboot** permettant de comprendre les bases du développement d'OS et le chargement via GRUB
+Ce projet est un **microkernel minimal multiboot** permettant de comprendre les bases du développement d'OS et le chargement via GRUB.
 
 ## 📂 Structure
 
